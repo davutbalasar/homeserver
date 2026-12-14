@@ -4,11 +4,11 @@ services:
     container_name: samba
     restart: unless-stopped
     ports:
-      - "${SAMBA_BIND_IP}:445:445"
+      - "${SAMBA_BIND_IP:?SAMBA_BIND_IP is required}:445:445"
     environment:
       NAME: ${SAMBA_SHARE_NAME}
-      USER: ${SAMBA_USER}
-      PASS: ${SAMBA_PASSWORD}
+      USER: ${SAMBA_USER:?SAMBA_USER is required}
+      PASS: ${SAMBA_PASSWORD:?SAMBA_PASSWORD is required}
     volumes:
       - ${SAMBA_SHARE_PATH}:/storage
     security_opt:
