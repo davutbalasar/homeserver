@@ -4,12 +4,12 @@ services:
     container_name: minecraft-server
     restart: unless-stopped
     ports:
-      - "25565:25565"
-      - "24454:24454/udp"
+      - "127.0.0.1:25565:25565"
+      - "127.0.0.1:24454:24454/udp"
     environment:
-      VERSION: "26.3"
       EULA: "TRUE"
       TYPE: "PAPER"
+      VERSION: "26.3"
       MEMORY: "2G"
       DIFFICULTY: hard
       MODE: survival
