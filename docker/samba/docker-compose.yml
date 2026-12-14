@@ -1,0 +1,22 @@
+services:
+  samba:
+    image: dockurr/samba:4.23.5
+    container_name: samba
+    restart: unless-stopped
+    ports:
+      - "${SAMBA_BIND_IP}:445:445"
+    environment:
+      NAME: ${SAMBA_SHARE_NAME}
+      USER: ${SAMBA_USER}
+      PASS: ${SAMBA_PASSWORD}
+    volumes:
+      - ${SAMBA_SHARE_PATH}:/storage
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+
