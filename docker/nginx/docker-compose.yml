@@ -3,7 +3,8 @@ services:
     image: nginx:1.29.5
     container_name: nginx
     ports:
-      - "80:80"
+      - "${NGINX_LAN_IP}:80:80"
+      - "${NGINX_BIND_IP}:80:80"
     networks:
       - webnet
     volumes:
