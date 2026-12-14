@@ -1,0 +1,23 @@
+services:
+  nginx:
+    image: nginx:1.29.5
+    container_name: nginx
+    ports:
+      - "80:80"
+    networks:
+      - webnet
+    volumes:
+      - ./www:/usr/share/nginx/html:ro
+      - ./conf/default.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  webnet:
+    external: true
